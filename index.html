@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YT AutoClipper — AI Video Cutter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="noise"></div>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">▶</span>
+    <span class="logo-text">YT<em>Auto</em>Clipper</span>
+  </div>
+  <nav>
+    <a href="#" class="nav-link active">Buat Clip</a>
+    <a href="#history" class="nav-link">Riwayat</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="grid-lines"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge">✦ 100% Gratis · Open Source · Lokal</div>
+      <h1>Ubah Video Panjang<br><em>Jadi Clip Viral</em></h1>
+      <p class="hero-sub">AI mendeteksi momen terbaik secara otomatis.<br>Subtitle, crop 9:16, siap upload ke mana saja.</p>
+    </div>
+  </section>
+
+  <!-- INPUT FORM -->
+  <section class="input-section">
+    <div class="card form-card">
+      <h2>Masukkan URL YouTube</h2>
+      <div class="url-row">
+        <div class="url-input-wrap">
+          <span class="url-icon">▶</span>
+          <input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+        </div>
+        <button id="btn-analyze" class="btn-primary">Analisis</button>
+      </div>
+
+      <!-- OPTIONS -->
+      <div class="options-grid" id="options-panel">
+        <div class="opt-group">
+          <label>Jumlah Clip</label>
+          <div class="stepper">
+            <button class="step-btn" data-target="n_clips" data-delta="-1">−</button>
+            <span id="n_clips-val" class="step-val">5</span>
+            <button class="step-btn" data-target="n_clips" data-delta="1">+</button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <label>Durasi per Clip (detik)</label>
+          <div class="stepper">
+            <button class="step-btn" data-target="clip_dur" data-delta="-15">−</button>
+            <span id="clip_dur-val" class="step-val">60</span>
+            <button class="step-btn" data-target="clip_dur" data-delta="15">+</button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <label>Format Vertikal 9:16</label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-vertical" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="opt-group">
+          <label>Subtitle Otomatis</label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-subtitle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-start" style="display:none">
+        <span class="btn-icon">✂</span> Mulai Proses
+      </button>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="progress-section" style="display:none">
+    <div class="card progress-card">
+      <div class="vid-info" id="vid-info" style="display:none">
+        <img id="vid-thumb" src="" alt="">
+        <div class="vid-meta">
+          <div id="vid-title" class="vid-title"></div>
+          <div id="vid-duration" class="vid-dur"></div>
+        </div>
+      </div>
+      <div class="progress-label">
+        <span id="stage-text">Mempersiapkan...</span>
+        <span id="pct-text">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="progress-steps" id="progress-steps">
+        <div class="ps" data-step="download">⬇ Download</div>
+        <div class="ps" data-step="audio">🎵 Audio</div>
+        <div class="ps" data-step="transcribe">📝 Transkripsi</div>
+        <div class="ps" data-step="detect">🤖 Deteksi</div>
+        <div class="ps" data-step="cut">✂ Potong</div>
+        <div class="ps" data-step="done">✅ Selesai</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results-section" style="display:none">
+    <div class="results-header">
+      <h2>Clip Hasil<span class="chip" id="clip-count">0</span></h2>
+      <button class="btn-secondary" id="btn-download-all">⬇ Download Semua</button>
+    </div>
+    <div class="clips-grid" id="clips-grid"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="history" class="history-section">
+    <h2>Riwayat Proses</h2>
+    <div id="history-list" class="history-list"></div>
+  </section>
+</main>
+
+<footer>
+  <span>YT AutoClipper · Open Source · MIT License</span>
+  <a href="https://github.com" target="_blank" class="gh-link">★ GitHub</a>
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
